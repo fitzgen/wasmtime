@@ -1,8 +1,9 @@
 //! Test command for testing the safepoint spiller.
 //!
 //! The `safepoints` test command spills and reloads each function's
-//! `[[stack_map]]` values around safepoints, and compares the resulting CLIF
-//! against the precise expected output in the comments after the function.
+//! `[[stack_map]]` values around safepoints, checks the result with the
+//! safepoint checker, and compares the resulting CLIF against the precise
+//! expected output in the comments after the function.
 
 use crate::subtest::{Context, SubTest, check_precise_output};
 use anyhow::{Context as _, Result};
@@ -42,7 +43,7 @@ impl SubTest for TestSafepoints {
             .map_err(|e| crate::pretty_anyhow_error(&comp_ctx.func, e.into()))
             .context("input CLIF failed verification")?;
         comp_ctx
-            .insert_safepoint_spills(isa)
+            .insert_safepoint_spills_with_checker(isa, true)
             .map_err(|e| crate::pretty_anyhow_error(&comp_ctx.func, e))
             .context("error while inserting safepoint spills")?;
 

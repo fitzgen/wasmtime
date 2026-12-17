@@ -9,6 +9,8 @@ use alloc::vec::Vec;
 use core::ops::{Index, IndexMut};
 use smallvec::SmallVec;
 
+pub(crate) mod checker;
+
 /// An embedder callback that assigns an alias region to the loads and stores
 /// that spill and reload values around safepoints.
 ///
